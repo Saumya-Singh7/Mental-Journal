@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 
 function JournalForm() {
   const [title, setTitle] = useState("");
@@ -7,7 +7,7 @@ function JournalForm() {
 
   const handleSubmit = async () => {
     try {
-      const res = await axios.post("http://localhost:5000/entries", {
+      const res = await api.post("/entries", {
         title,
         content,
       });

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 
 function JournalList() {
   const [entries, setEntries] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/entries")
+    api.get("/entries")
       .then(res => setEntries(res.data))
       .catch(err => console.error(err));
   }, []);

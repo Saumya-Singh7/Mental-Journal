@@ -1,111 +1,43 @@
-# 🌸 Mental Journal
+# Mental Journal
 
-**Reflect, heal, and grow with a modern journaling experience.**
+React/Vite frontend with an Express API, JWT authentication, and MongoDB Atlas storage.
 
-Mental Journal is a frontend web application designed to provide a simple and welcoming space for personal reflection and journaling. It features a clean interface with a pink-and-white color theme, intuitive navigation, and dedicated pages for exploring the application and accessing its dashboard.
+## Configure MongoDB Atlas
 
-## ✨ Features
+1. In Atlas, create a database user and allow your current IP address in Network Access. Keep the database password private.
+2. Copy `backend/.env.example` to `backend/.env` and fill in `MONGODB_URI` with the Atlas connection string. Replace the username, password, and cluster host; URL-encode special characters in the password. Choose a long random value for `JWT_SECRET`.
+3. Do not commit `backend/.env`; it is ignored by Git.
 
-- **Home Page:** A welcoming landing page with a prominent Mental Journal heading and a Get Started button.
-- **Navigation Bar:** Easy navigation through Home, About, Login, and Dashboard.
-- **About Page:** A dedicated page to introduce the application.
-- **Login Page UI:** A frontend interface for the login experience.
-- **Dashboard UI:** A dedicated dashboard page for the journaling experience.
-- **Clean Design:** A minimal, modern interface with a soft pink-and-white theme.
-- **Component-Based Structure:** Built with reusable React components.
+## Run locally
 
-## 🛠️ Tech Stack
+Open two terminals in the project folder.
 
-- **Frontend:** React.js
-- **Language:** JavaScript (JSX)
-- **Styling:** CSS
-- **Development Tool:** Vite
-- **Version Control:** Git and GitHub
+Terminal 1:
 
-## 📸 Application Preview
-
-The home page features a large Mental Journal heading, a short introduction, and a Get Started button, alongside navigation links for Home, About, Login, and Dashboard.
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-- Node.js and npm installed
-- Git installed
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
-   ```
-
-2. Navigate to the frontend directory:
-
-   ```bash
-   cd mental-journal/frontend
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL displayed in your terminal, usually `http://localhost:5173`.
-
-## 📂 Project Structure
-
-```text
-mental-journal/
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   │   ├── About.jsx
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Home.jsx
-│   │   │   └── Login.jsx
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── package.json
-│   └── vite.config.js
-└── README.md
+```powershell
+cd backend
+npm install
+npm start
 ```
 
-*Note: The structure above is illustrative. Adjust it to match your actual files and folders.*
+Terminal 2:
 
-## 🔮 Future Improvements
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-- Connect the application to a Node.js and Express backend.
-- Integrate MongoDB Atlas for persistent journal entry storage.
-- Implement secure user registration and login.
-- Enable users to create, edit, view, and delete journal entries.
-- Build a functional dashboard for organizing journal entries.
-- Add responsive layouts and improve accessibility.
-- Explore mood tracking and personal reflection features.
+Open the Vite URL shown in the frontend terminal (usually `http://localhost:5173`). The Vite development server proxies `/api` calls to the backend at port 5000. The API health endpoint is `http://localhost:5000/api/health`.
 
-## 📌 Project Status
+Create an account at `/login`, then write journal entries from the dashboard. Passwords are hashed, and entries are scoped to the authenticated account. MongoDB Atlas must be reachable before the API starts.
 
-**Current status:** Frontend development.
+## Journal tools
 
-The user interface and main page structure have been developed. Backend development, database connectivity, user authentication, and persistent journal entry management are planned for future updates.
+- Guided check-in prompts can be added to an entry before writing.
+- Optional day-factor tags and a small action plan are stored with each entry. Mark an action complete and record how it felt later.
+- Search across entry text, tags, and actions, or filter by mood.
+- The weekly reflection is calculated from your own entries and selected tags; it does not diagnose or infer causes.
+- Export downloads your entries as JSON. Delete an entry individually or use Delete all entries to permanently clear your journal data.
 
-## 👩‍💻 Author
-
-**Saumya Singh**
-
----
-
-*Built as a learning project to explore frontend development and the creation of a modern journaling application.*
+New fields are stored on each MongoDB `Entry` document (`factors`, `actionPlan`, and `followUp`). Existing entries remain valid; Mongoose supplies defaults for the new fields.

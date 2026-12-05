@@ -1,12 +1,9 @@
-const API_URL = "http://localhost:5000";
+import api from "./api/axios";
 
 export const testBackend = async () => {
     try {
-        const response = await fetch(`${API_URL}/api/test`);
-
-        const data = await response.json();
-
-        console.log(data);
+        const { data } = await api.get("/health");
+        return data;
     } catch (error) {
         console.error("Backend connection failed:", error);
     }

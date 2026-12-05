@@ -1,7 +1,9 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { BookOpenIcon, ChartBarIcon, LightBulbIcon } from "@heroicons/react/24/outline";
 
 const Home = () => {
+  const featuresPath = localStorage.getItem("mental-journal-token") ? "/dashboard" : "/login";
   const features = [
     { title: "Write Your Thoughts", icon: BookOpenIcon, desc: "Capture your daily reflections securely." },
     { title: "Track Your Mood", icon: ChartBarIcon, desc: "Monitor emotional trends with visual insights." },
@@ -17,10 +19,10 @@ const Home = () => {
           <p className="text-lg text-gray-300 mb-8 max-w-md">
             Reflect, heal, and grow with a modern journaling experience.
           </p>
-          <button className="px-8 py-4 bg-pink-500 hover:bg-pink-600 rounded-lg text-white font-semibold 
+          <Link to="/login" className="inline-block px-8 py-4 bg-pink-500 hover:bg-pink-600 rounded-lg text-white font-semibold 
             shadow-lg shadow-pink-300 transition-all duration-300">
             Get Started
-          </button>
+          </Link>
         </div>
 
         {/* Right side abstract visuals */}
@@ -35,14 +37,15 @@ const Home = () => {
         {features.map((feature, idx) => {
           const Icon = feature.icon;
           return (
-            <div
+            <Link
               key={idx}
+              to={featuresPath}
               className="bg-white/70 backdrop-blur-md p-8 rounded-xl shadow-lg hover:shadow-pink-300 transition"
             >
               <Icon className="w-12 h-12 text-pink-500 mb-4" />
               <h3 className="text-2xl font-semibold mb-3 text-purple-600">{feature.title}</h3>
               <p className="text-blue-900 text-sm">{feature.desc}</p>
-            </div>
+            </Link>
           );
         })}
       </div>
