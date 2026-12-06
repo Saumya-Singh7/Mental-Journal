@@ -1,8 +1,10 @@
 
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const signedIn = Boolean(localStorage.getItem("mental-journal-token"));
   const signOut = () => {
     localStorage.removeItem("mental-journal-token");
@@ -10,16 +12,22 @@ const Navbar = () => {
     navigate("/login");
   };
   return (
-    <nav className="fixed top-0 w-full z-50 flex justify-between items-center px-10 py-4 
-      bg-white/70 backdrop-blur-md shadow-md border-b border-gray-200">
-      <h1 className="text-2xl font-bold text-pink-500 tracking-wide">Mental Journal</h1>
-      <ul className="flex gap-8 font-medium text-gray-700">
-        <li><Link to="/" className="hover:text-pink-500 transition">Home</Link></li>
-        <li><Link to="/about" className="hover:text-pink-500 transition">About</Link></li>
-        <li><Link to={signedIn ? "/dashboard" : "/login"} className="hover:text-pink-500 transition">{signedIn ? "My Journal" : "Login"}</Link></li>
-        <li><Link to="/dashboard" className="hover:text-pink-500 transition">Dashboard</Link></li>
-        {signedIn && <li><button onClick={signOut} className="hover:text-pink-500 transition">Sign out</button></li>}
-      </ul>
+    <nav className="navbar navbar-expand-md fixed-top bg-white bg-opacity-90 shadow-sm border-bottom">
+      <div className="container">
+        <Link to="/" className="navbar-brand fw-bold text-pink-600">Mental Journal</Link>
+        <button className="navbar-toggler" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          <span className="navbar-toggler-icon" />
+        </button>
+        <div className={`collapse navbar-collapse${menuOpen ? " show" : ""}`}>
+          <ul className="navbar-nav ms-auto align-items-md-center gap-md-2">
+            <li className="nav-item"><Link to="/" className="nav-link" onClick={() => setMenuOpen(false)}>Home</Link></li>
+            <li className="nav-item"><Link to="/about" className="nav-link" onClick={() => setMenuOpen(false)}>About</Link></li>
+            <li className="nav-item"><Link to={signedIn ? "/dashboard" : "/login"} className="nav-link" onClick={() => setMenuOpen(false)}>{signedIn ? "My Journal" : "Login"}</Link></li>
+            <li className="nav-item"><Link to="/dashboard" className="nav-link" onClick={() => setMenuOpen(false)}>Dashboard</Link></li>
+            {signedIn && <li className="nav-item"><button onClick={() => { signOut(); setMenuOpen(false); }} className="nav-link btn border-0">Sign out</button></li>}
+          </ul>
+        </div>
+      </div>
     </nav>
   );
 };

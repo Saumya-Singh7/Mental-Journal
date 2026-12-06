@@ -2,9 +2,9 @@ import React from "react";
 
 const About = () => {
   return (
-    <section className="flex flex-col items-center justify-center h-screen text-center">
-      <h1 className="text-4xl font-bold mb-4">About Mental Journal</h1>
-      <p className="text-lg text-blue-900 ">
+    <section className="container min-vh-100 d-flex flex-column align-items-center justify-content-center text-center px-3 about-page">
+      <h1 className="display-5 fw-bold mb-4">About Mental Journal</h1>
+      <p className="fs-5 text-primary about-copy">
         Mental Journal helps you reflect on your thoughts, track emotions, and
         grow through daily journalism.
       </p>

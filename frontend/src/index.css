@@ -3,4 +3,43 @@
 @tailwind utilities;
  body {
   @apply text-blue-900;
+  margin: 0;
+  min-width: 320px;
+  background: linear-gradient(135deg, #fff1f5 0%, #fce7f3 48%, #dbeafe 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.text-pink-600 { color: #db2777 !important; }
+.text-pink-500 { color: #ec4899 !important; }
+.text-purple-600 { color: #9333ea !important; }
+.home-page { padding-top: 7.5rem !important; }
+.home-lead { max-width: 32rem; }
+.home-art {
+  width: min(100%, 28rem);
+  min-height: 18rem;
+  background: linear-gradient(135deg, #fbcfe8, #e9d5ff, #bfdbfe);
+}
+.home-art svg { width: clamp(8rem, 32vw, 14rem); height: auto; }
+.feature-card { transition: transform .2s ease, box-shadow .2s ease; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 1rem 2rem #db277722 !important; }
+.feature-card svg { width: 3rem; height: 3rem; }
+.login-card { max-width: 28rem; }
+.about-copy { max-width: 42rem; }
+.dashboard-page { max-width: 64rem; padding-top: 7rem; padding-bottom: 4rem; }
+.btn-primary { background-color: #db2777; border-color: #db2777; }
+.btn-primary:hover, .btn-primary:focus { background-color: #be185d; border-color: #be185d; }
+
+@media (max-width: 767.98px) {
+  .navbar.fixed-top { position: sticky; }
+  .home-page { padding-top: 2rem !important; }
+  .home-page h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+  .home-art { min-height: 13rem; }
+  .feature-card { padding: 1.25rem !important; }
+  .login-page { min-height: calc(100vh - 4rem) !important; padding-top: 2rem !important; padding-bottom: 2rem; }
+  .about-page { min-height: calc(100vh - 4rem) !important; padding-top: 2rem; padding-bottom: 2rem; }
+  .dashboard-page { padding-top: 1.5rem; padding-bottom: 2rem; }
+  .dashboard-page section { padding: 1rem !important; }
 }

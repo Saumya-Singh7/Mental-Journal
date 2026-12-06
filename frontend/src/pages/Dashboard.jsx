@@ -83,7 +83,7 @@ export default function Dashboard() {
   const moodCounts = [...new Set(weekMoods)].map((value) => [value, weekMoods.filter((m) => m === value).length]).sort((a, b) => b[1] - a[1]);
 
   return (
-    <main className="mx-auto max-w-5xl px-5 pb-16 pt-28 text-gray-800">
+    <main className="container dashboard-page text-gray-800">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-3xl font-bold">Your journal</h1><p className="text-gray-600">Welcome back{user?.name ? `, ${user.name}` : ""}.</p></div><button onClick={signOut} className="rounded-lg border border-pink-500 px-4 py-2 text-pink-700">Sign out</button></div>
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">{[["Entries", stats.totalEntries], ["This week", stats.thisWeek], ["Latest mood", stats.mood]].map(([label, value]) => <div key={label} className="rounded-xl bg-white/85 p-5 shadow"><h2 className="text-sm font-semibold text-pink-600">{label}</h2><p className="mt-1 text-2xl font-bold">{value}</p></div>)}</div>
       <MoodInsights entries={entries} />

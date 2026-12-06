@@ -28,8 +28,8 @@ export default function Login() {
   }
 
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center px-4 pt-24 text-gray-800">
-      <div className="w-full max-w-md rounded-2xl bg-white/90 p-8 shadow-xl">
+    <section className="container min-vh-100 d-flex flex-column align-items-center justify-content-center px-3 pt-5 text-gray-800 login-page">
+      <div className="w-100 rounded-4 bg-white bg-opacity-90 p-4 p-sm-5 shadow-lg login-card">
         <h1 className="mb-2 text-3xl font-bold text-pink-600">{isSignup ? "Create your account" : "Welcome back"}</h1>
         <p className="mb-6 text-gray-600">{isSignup ? "Start a private space for your reflections." : "Sign in to continue your journal."}</p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
