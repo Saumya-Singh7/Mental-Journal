@@ -1,43 +1,123 @@
-# Mental Journal
+# 🧠 Mental Journal
 
-React/Vite frontend with an Express API, JWT authentication, and MongoDB Atlas storage.
+A personal journaling web application that allows users to write, manage, and reflect on their daily thoughts and experiences. Built to provide a simple and private space for self-reflection and personal growth.
 
-## Configure MongoDB Atlas
+## 📸 Screenshots
 
-1. In Atlas, create a database user and allow your current IP address in Network Access. Keep the database password private.
-2. Copy `backend/.env.example` to `backend/.env` and fill in `MONGODB_URI` with the Atlas connection string. Replace the username, password, and cluster host; URL-encode special characters in the password. Choose a long random value for `JWT_SECRET`.
-3. Do not commit `backend/.env`; it is ignored by Git.
+<!-- Add your project screenshots here -->
 
-## Run locally
+| Home Page | Journal Dashboard |
+|:---:|:---:|
+| ![Home Page](./screenshots/home.png) | ![Dashboard](./screenshots/dashboard.png) |
+| *Home Page Screenshot* | *Dashboard Screenshot* |
 
-Open two terminals in the project folder.
+## ✨ Features
 
-Terminal 1:
+- Create and save personal journal entries.
+- View and manage previous entries.
+- Secure user authentication.
+- User-specific journal data.
+- Responsive user interface.
+- MongoDB database integration.
 
-```powershell
-cd backend
-npm install
-npm start
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- JavaScript
+- CSS / Tailwind CSS
+
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
+
+**Database**
+- MongoDB
+- Mongoose
+
+## 📁 Project Structure
+
+```text
+mental-journal/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   ├── models/
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   └── package.json
+│
+└── README.md
 ```
 
-Terminal 2:
+## ⚙️ Installation & Setup
 
-```powershell
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd mental-journal
+```
+
+### 2. Setup Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 3. Setup Frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the frontend terminal (usually `http://localhost:5173`). The Vite development server proxies `/api` calls to the backend at port 5000. The API health endpoint is `http://localhost:5000/api/health`.
+## 🔐 Environment Variables
 
-Create an account at `/login`, then write journal entries from the dashboard. Passwords are hashed, and entries are scoped to the authenticated account. MongoDB Atlas must be reachable before the API starts.
+Make sure to configure your environment variables before running the application.
 
-## Journal tools
+Never commit your `.env` file or expose database credentials and secret keys.
 
-- Guided check-in prompts can be added to an entry before writing.
-- Optional day-factor tags and a small action plan are stored with each entry. Mark an action complete and record how it felt later.
-- Search across entry text, tags, and actions, or filter by mood.
-- The weekly reflection is calculated from your own entries and selected tags; it does not diagnose or infer causes.
-- Export downloads your entries as JSON. Delete an entry individually or use Delete all entries to permanently clear your journal data.
+## 🚀 Future Improvements
 
-New fields are stored on each MongoDB `Entry` document (`factors`, `actionPlan`, and `followUp`). Existing entries remain valid; Mongoose supplies defaults for the new fields.
+- Mood tracking and analytics.
+- Calendar-based journal history.
+- Search and filter journal entries.
+- Rich text editor.
+- Daily journaling reminders.
+
+## 👨‍💻 Author
+
+**Saumya Singh**
+
+- GitHub: [Saumya-Singh7](https://github.com/Saumya-Singh7)
+- LinkedIn: [Add your LinkedIn profile](YOUR_LINKEDIN_URL)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
