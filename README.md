@@ -116,7 +116,7 @@ Never commit your `.env` file or expose database credentials and secret keys.
 **Saumya Singh**
 
 - GitHub: [Saumya-Singh7](https://github.com/Saumya-Singh7)
-- LinkedIn: [Add your LinkedIn profile](YOUR_LINKEDIN_URL)
+- LinkedIn: [Add your LinkedIn profile](www.linkedin.com/in/saumya-singh72)
 
 ---
 
